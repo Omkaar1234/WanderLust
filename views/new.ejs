@@ -1,0 +1,23 @@
+<% layout("/layouts/boilerplate") %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Listing Form</title>
+</head>
+<body>
+    <h2>Enter Below Details to add new Listing :</h2><hr>
+    <div class="details">
+        <form method="POST" action="/listings/new">
+        <h4>Title : <input type="text" placeholder="Enter title" name="title"></h4>
+        <h4>Description : <textarea name="description" placeholder="Describe your Villa/Home/Hotel" rows="7" cols="50"></textarea></h4>
+        <h4>Enter Price Details (₹/Night)<input type="number" placeholder="Enter Price" name="price"></h4>
+        <h4>Images  : <input type="text" placeholder="Paste the url" name="imageUrl"></h4>
+        <h4>Location : <input type="text" placeholder="Enter Location" name="location"></h4>
+        <h4>Country : <input type="text" placeholder="Enter country" name="country"></h4>
+        <button>Add Listing</button>
+        </form>
+    </div>
+</body>
+</html>

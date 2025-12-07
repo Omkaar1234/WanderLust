@@ -1,0 +1,30 @@
+<% layout("/layouts/boilerplate") %>
+<head>
+
+</head>
+<body>
+    <h2>All hotels and villas are listed below  
+    </h2><hr>
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+     <% for (list of result) { %>
+        <div class="card col" style="width: 20rem;">
+          <img src="<%= list.image.url %>" class="card-img-top" alt="listedImage">
+            <div class="card-body">
+              <p class="card-text">
+                <%= list.title %> <br>
+                ₹ <%= list.price %> / night <br>
+               </p>
+            </div>
+        </div>
+      <% } %>
+    </div>
+        
+            <!-- <div class="individualList">
+                <h4><a href="/listings/<%= list._id %>"><%= list.title %> </a></h4>
+                <h4></h4>
+                <img src="">
+                <h5>Price : <%= list.price %></h5>
+                <h4>Location : <%= list.location %></h4> <h4>Country : <%= list.country %></h4>
+                <hr>
+            </div> -->
+</body>

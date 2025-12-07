@@ -1,0 +1,23 @@
+<% layout("/layouts/boilerplate") %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Listing</title>
+</head>
+<body>
+    <h2>Edit lisitng for <%= result.title %></h2>
+    <div class="newDetails">
+       <form method="POST" action="/listings/<%= result._id %>/edit?_method=PUT">
+        <h4>Title : <input type="text" name="title" value="<%= result.title %>" size="80"></h4>
+        <h4>Description : <textarea name="description"  rows="7" cols="50"><%= result.description %></textarea></h4>
+        <h4>Enter Price Details (₹/Night)<input type="number" name="price" value="<%= result.price %>"></h4>
+        <h4>ImageUrl  : <textarea type="text"  name="imageUrl" rows="3" cols="100"><%= result.image.url %> </textarea></h4>
+        <h4>Location : <input type="text"  name="location" value="<%= result.location %>"></h4>
+        <h4>Country : <input type="text" name="country" value="<%= result.country %>"></h4>
+        <button>Save Changes</button>
+       </form>
+    </div>
+</body>
+</html>

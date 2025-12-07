@@ -1,0 +1,31 @@
+<% layout("/layouts/boilerplate") %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Individual Page</title>
+    <link rel="stylesheet" href="/individual.css">
+</head>
+<body>
+    <div class="individualList">
+        <h2><%= result.title %></h2>
+
+        <img src="<%= result.image.url %>" alt="Image">
+
+        <div class="details">
+            <h4>Location: <%= result.location %></h4>
+            <h4>Country: <%= result.country %></h4>
+            <h4>Price: ₹ <%= result.price.toLocaleString("en-IN") %></h4>
+        </div>
+    </div>
+    <div class="editDel">
+        <form method="GET" action="/listings/<%= result._id %>/edit">
+            <button>Edit Listing</button>
+        </form>
+        <form method="POST" action="/listings/<%= result._id %>/delete?_method=DELETE">
+            <button>Delete Lisitng</button>
+        </form>
+    </div>
+</body>
+</html>
