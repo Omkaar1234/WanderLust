@@ -7,17 +7,42 @@
     <title>Edit Listing</title>
 </head>
 <body>
-    <h2>Edit lisitng for <%= result.title %></h2>
+    <h3 style="text-align: center;" >Edit lisitng for <%= result.title %></h3> <br>
     <div class="newDetails">
+        <div class="row">
+            <div class="col-8 offset-2">
        <form method="POST" action="/listings/<%= result._id %>/edit?_method=PUT">
-        <h4>Title : <input type="text" name="title" value="<%= result.title %>" size="80"></h4>
-        <h4>Description : <textarea name="description"  rows="7" cols="50"><%= result.description %></textarea></h4>
-        <h4>Enter Price Details (₹/Night)<input type="number" name="price" value="<%= result.price %>"></h4>
-        <h4>ImageUrl  : <textarea type="text"  name="imageUrl" rows="3" cols="100"><%= result.image.url %> </textarea></h4>
-        <h4>Location : <input type="text"  name="location" value="<%= result.location %>"></h4>
-        <h4>Country : <input type="text" name="country" value="<%= result.country %>"></h4>
-        <button>Save Changes</button>
-       </form>
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" name="title" value="<%= result.title %>" size="80" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+           <textarea name="description" class="form-control"  rows="7" cols="50"><%= result.description %></textarea>
+        </div>
+        <div class="row">
+        <div class="mb-3 col-md-4">
+            <label for="price" class="form-label">Price (₹/Night)</label>
+            <input type="number" name="price" value="<%= result.price %>" class="form-control">
+        </div>
+        <div class="mb-3 col-md-8">
+            <label for="country" class="form-label">Country</label>
+            <input type="text" name="country" value="<%= result.country %>" class="form-control">
+        </div>
+        </div>
+        <div class="mb-3">
+            <label for="location" class="form-label">Location</label>
+            <input type="text"  name="location" class="form-control" value="<%= result.location %>">
+        </div>
+        <div class="mb-3">
+            <label for="image" class="form-label">Image Link</label>
+            <textarea type="text"  name="imageUrl" rows="3" cols="100" class="form-control"><%= result.image.url %> </textarea>
+        </div>
+        <br>
+        <button class="btn btn-dark save-btn">Save Changes</button>
+       </form> <br>
+    </div>
+    </div>
     </div>
 </body>
 </html>

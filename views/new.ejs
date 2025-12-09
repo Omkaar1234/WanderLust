@@ -7,17 +7,41 @@
     <title>New Listing Form</title>
 </head>
 <body>
-    <h2>Enter Below Details to add new Listing :</h2><hr>
+    <h3>Enter Below Details to add new Listing :</h3><hr>
+    <div class="row">
+        <div class="col-8 offset-2">
     <div class="details">
-        <form method="POST" action="/listings/new">
-        <h4>Title : <input type="text" placeholder="Enter title" name="title"></h4>
-        <h4>Description : <textarea name="description" placeholder="Describe your Villa/Home/Hotel" rows="7" cols="50"></textarea></h4>
-        <h4>Enter Price Details (₹/Night)<input type="number" placeholder="Enter Price" name="price"></h4>
-        <h4>Images  : <input type="text" placeholder="Paste the url" name="imageUrl"></h4>
-        <h4>Location : <input type="text" placeholder="Enter Location" name="location"></h4>
-        <h4>Country : <input type="text" placeholder="Enter country" name="country"></h4>
-        <button>Add Listing</button>
+        <form method="POST" action="/listings/new"><br>
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" placeholder="Enter title" name="title" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea name="description" placeholder="Describe your Villa/Home/Hotel" rows="7" cols="50" class="form-control"></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="image" class="form-label">Image Link</label>
+                <input type="text" placeholder="Paste the url" name="imageUrl" class="form-control">
+            </div>
+            <div class="row">
+            <div class="mb-3 col-md-4">
+                <label for="price" class="form-label">Price (₹/Night)</label>
+                <input type="number" placeholder="2200" name="price" class="form-control">
+            </div >
+            <div class="mb-3 col-md-8">
+                <label for="country" class="form-label">Country</label>
+                <input type="text" placeholder="Enter country" name="country" class="form-control">
+            </div>
+            </div>
+            <div class="mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input type="text" placeholder="Enter Location" name="location" class="form-control">
+            </div>
+        <button class="btn btn-dark add-btn">Add Listing</button>
         </form>
+    </div>
+    </div>
     </div>
 </body>
 </html>

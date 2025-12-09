@@ -5,27 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Individual Page</title>
-    <link rel="stylesheet" href="/individual.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-    <div class="individualList">
-        <h2><%= result.title %></h2>
-
-        <img src="<%= result.image.url %>" alt="Image">
-
-        <div class="details">
-            <h4>Location: <%= result.location %></h4>
-            <h4>Country: <%= result.country %></h4>
-            <h4>Price: ₹ <%= result.price.toLocaleString("en-IN") %></h4>
+<body><br>
+    <div class="row">
+        <div class="col-8 offset-2">
+    <div class="card col-6 offset-2" style="width: 35rem;">
+        <h4 style="text-align: center;"><%= result.title %></h4>
+        <img src="<%= result.image.url %>" class="card-img-top" alt="Image"><br>
+       <div class="card-body">
+            <p><b>Location: </b><%= result.location %></p>
+            <p><b>Country:</b> <%= result.country %></p>
+            <p><b>Price: ₹ </b><%= result.price.toLocaleString("en-IN") %></p>
+            <div class="btns">
+            <form method="GET" action="/listings/<%= result._id %>/edit">
+               <button class="btn btn-dark col-12 offset-2" style="background-color:rgb(47, 47, 100);"> Edit Listing</button>
+            </form><br>
+            <form method="POST" action="/listings/<%= result._id %>/delete?_method=DELETE">
+               <button class="btn btn-dark col-12 offset-5 md-6" style="background-color:rgb(174, 4, 4);">Delete Lisitng</button>
+            </form>
+            </div>
         </div>
     </div>
-    <div class="editDel">
-        <form method="GET" action="/listings/<%= result._id %>/edit">
-            <button>Edit Listing</button>
-        </form>
-        <form method="POST" action="/listings/<%= result._id %>/delete?_method=DELETE">
-            <button>Delete Lisitng</button>
-        </form>
+    </div>
     </div>
 </body>
 </html>
