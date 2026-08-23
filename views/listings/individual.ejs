@@ -12,8 +12,9 @@
         <div class="col-8 offset-2">
     <div class="card col-6 offset-2" style="width: 35rem;">
         <h4 style="text-align: center;"><%= result.title %></h4>
-        <img src="<%= result.image.url %>" class="card-img-top" alt="Image"><br>
+        <img src="<%= result.image.url %>" class="card-img-top-ind" alt="Image"><br>
        <div class="card-body">
+            <p><b>Description: </b><%= result.description %></p>
             <p><b>Location: </b><%= result.location %></p>
             <p><b>Country:</b> <%= result.country %></p>
             <p><b>Price: ₹ </b><%= result.price.toLocaleString("en-IN") %></p>

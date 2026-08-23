@@ -19,7 +19,7 @@ app.engine("ejs" , ejsMate);
 //Connection with MongoDb
 main()
 .then(()=>{
-    console.log("Connection Established");
+    console.log("DB Connection Established");
 })
 .catch((err)=>{
     console.log(err);
@@ -31,42 +31,32 @@ async function main(){
 
 //Defining all Routes
 app.get("/" , (req,res)=>{
-    res.send("index.ejs");
+    res.redirect("/listings");
 });
 
 //List all the hotel, villas (Index Page)
-app.get("/listings" , (req,res)=>{
-    Listing.find()
-    .then((result)=>{
-        res.render("index.ejs" , {result});
-    }) 
-    .catch((err)=>{
-        console.log(err);
-        res.send("Error");
-    }); 
+app.get("/listings" , async (req,res)=>{
+    const result = await Listing.find({});
+    res.render("./listings/index.ejs" , {result});
 });
 
 //New Listing Route
 app.get("/listings/new" , (req,res)=>{
-    res.render("new.ejs");
+    res.render("./listings/new.ejs");
 });
 
 //Add new Listing in DB
-app.post("/listings/new" , async(req,res)=>{
-    let {title , description  , price , imageUrl , location , country } = req.body;
-    const newList = new Listing({
-        title : title,
-        description : description,
-        image : {
-            url : imageUrl,
-        },
-        price : price ,
-        location : location,
-        country : country,
-    });
+app.post("/listings/new" , async(req,res, next)=>{
+    let newList = req.body.listing;
 
-    await newList.save();
-    res.redirect("/listings");
+    try{
+        await Listing.insertOne(newList);
+        console.log("Added successfully");
+        res.redirect("/listings");
+    }catch(err){
+        console.log(err);
+        next(err);
+    }
 });
 
 //Individual hotel or villa Route 
@@ -74,7 +64,7 @@ app.get("/listings/:id" , (req,res)=>{
     let {id} = req.params;
     Listing.findById(id)
     .then(result =>{
-        res.render("individual.ejs" , {result});
+        res.render("./listings/individual.ejs" , {result});
     })
     .catch(err =>{
         console.log(err);
@@ -87,7 +77,7 @@ app.get("/listings/:id/edit" , (req,res)=>{
     let {id} = req.params;
     Listing.findById(id)
     .then( (result)=>{
-        res.render("edit.ejs" , {result});
+        res.render("./listings/edit.ejs" , {result});
     })
     .catch((err)=>{
         console.log(err);
@@ -95,25 +85,17 @@ app.get("/listings/:id/edit" , (req,res)=>{
 });
 
 //Saving the Edited Changes in DB
-app.put("/listings/:id/edit" , (req,res)=>{
+app.put("/listings/:id/edit" , async (req,res,next)=>{
     let {id} = req.params;
-    let {title , description, imageUrl , price, location , country} = req.body;
-    Listing.findByIdAndUpdate(id , {
-        title : title,
-        description : description,
-        image : {
-            url : imageUrl,
-        },
-        location : location ,
-        price : price,
-        country : country,
-    }, { runValidators : true , new : true})
-    .then((result)=>{
-        res.redirect(`/listings/${id}`);
-    })
-    .catch((err)=>{
-        console.log(err);
-    });
+    let editList = req.body.listing;
+    console.log(editList);
+    try{
+        await Listing.findByIdAndUpdate(id, editList, { runValidators : true});
+        res.redirect("/listings");
+    }catch(err){
+        console.log(err.message);
+        next(err);
+    }
 });
 
 //Delete Exisiting Listing
@@ -126,6 +108,10 @@ app.delete("/listings/:id/delete" , (req,res)=>{
     .catch((err)=>{
         console.log(err);
     });
+});
+
+app.use((err,req,res,next)=>{
+    res.send("Something went wrong");
 });
 
 app.listen(port , ()=>{
