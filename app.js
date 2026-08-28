@@ -7,6 +7,9 @@ const mongoose = require('mongoose');
 const methodOverride = require('method-override');
 const Listing = require('./models/listing.js');
 const ejsMate = require('ejs-mate');
+const wrapAsync = require("./utils/wrapAsync.js");
+const ExpressError = require("./utils/ExpressError.js");
+const {listingSchema} = require("./schema.js");
 
 //Middlewares
 app.use(methodOverride("_method"));
@@ -34,8 +37,19 @@ app.get("/" , (req,res)=>{
     res.redirect("/listings");
 });
 
+const valiadateListing = (req,res,next) =>{
+    let {error} = listingSchema.validate(req.body);
+
+    if(error){
+        let errMsg = error.details.map((el) => el.message).join(",");
+        throw new ExpressError(400, errMsg);
+    }else{
+        next();
+    }
+};
+
 //List all the hotel, villas (Index Page)
-app.get("/listings" , async (req,res)=>{
+app.get("/listings" , valiadateListing, async (req,res)=>{
     const result = await Listing.find({});
     res.render("./listings/index.ejs" , {result});
 });
@@ -46,72 +60,51 @@ app.get("/listings/new" , (req,res)=>{
 });
 
 //Add new Listing in DB
-app.post("/listings/new" , async(req,res, next)=>{
+app.post("/listings/new" ,valiadateListing , wrapAsync(async(req,res, next) =>{
+    listingSchema.validate(req.body);
     let newList = req.body.listing;
-
-    try{
-        await Listing.insertOne(newList);
-        console.log("Added successfully");
-        res.redirect("/listings");
-    }catch(err){
-        console.log(err);
-        next(err);
-    }
-});
+    await Listing.insertOne(newList);
+    console.log("Added successfully");
+    res.redirect("/listings");
+}));
 
 //Individual hotel or villa Route 
-app.get("/listings/:id" , (req,res)=>{
+app.get("/listings/:id" , wrapAsync(async(req,res)=>{
     let {id} = req.params;
-    Listing.findById(id)
-    .then(result =>{
-        res.render("./listings/individual.ejs" , {result});
-    })
-    .catch(err =>{
-        console.log(err);
-        res.send("Error");
-    });
-});
+    let result = await Listing.findById(id);
+    res.render("./listings/individual.ejs", {result});
+}));
 
 //Edit Route for Lisitng
-app.get("/listings/:id/edit" , (req,res)=>{
+app.get("/listings/:id/edit" ,valiadateListing, wrapAsync(async(req,res)=>{
     let {id} = req.params;
-    Listing.findById(id)
-    .then( (result)=>{
-        res.render("./listings/edit.ejs" , {result});
-    })
-    .catch((err)=>{
-        console.log(err);
-    });
-});
+    let result = await Listing.findById(id);
+    res.render("./listings/edit.ejs", {result});
+}));
 
 //Saving the Edited Changes in DB
-app.put("/listings/:id/edit" , async (req,res,next)=>{
+app.put("/listings/:id/edit" ,valiadateListing, wrapAsync( async (req,res,next)=>{
     let {id} = req.params;
     let editList = req.body.listing;
-    console.log(editList);
-    try{
-        await Listing.findByIdAndUpdate(id, editList, { runValidators : true});
-        res.redirect("/listings");
-    }catch(err){
-        console.log(err.message);
-        next(err);
-    }
-});
+    await Listing.findByIdAndUpdate(id, editList, { runValidators : true});
+    res.redirect("/listings");
+}));
 
 //Delete Exisiting Listing
-app.delete("/listings/:id/delete" , (req,res)=>{
+app.delete("/listings/:id/delete" , wrapAsync(async(req,res)=>{
     let {id} = req.params;
-    Listing.findByIdAndDelete(id)
-    .then((result)=>{
-        res.redirect("/listings");
-    })
-    .catch((err)=>{
-        console.log(err);
-    });
-});
+    await Listing.findByIdAndDelete(id);
+    res.redirect("/listings");
+}));
+
+app.all("/{*splat}" , (req,res,next)=>{
+    next(new ExpressError(404,"Page Not Found !!!"));
+})
 
 app.use((err,req,res,next)=>{
-    res.send("Something went wrong");
+    let {statusCode=500, message="Something went wrong"} = err;
+    res.status(statusCode).render("error.ejs", {err});
+    // res.status(statusCode).send(message);
 });
 
 app.listen(port , ()=>{

@@ -28,12 +28,15 @@ const listingSchema = Schema({
     },
     price : {
         type : Number,
+        required : true,
     },
     location : {
         type : String,
+        required : true,
     },
     country : {
         type : String,
+        required : true,
     }
 });
 
